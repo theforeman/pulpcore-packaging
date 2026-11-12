@@ -7,7 +7,7 @@
 %global src_name pulp_ansible
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.30.3
+Version:        0.30.4
 Release:        1%{?dist}
 Epoch:          1
 Summary:        Pulp plugin to manage Ansible content, e.g. roles
@@ -19,6 +19,7 @@ BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-pip
+BuildRequires:  python%{python3_pkgversion}-packaging
 BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-wheel
 BuildRequires:  pyproject-rpm-macros
@@ -54,6 +55,9 @@ set -ex
 # Remove bundled egg-info
 rm -rf %{src_name}.egg-info
 
+%generate_buildrequires
+%pyproject_buildrequires -R
+
 %build
 set -ex
 %pyproject_wheel
@@ -70,6 +74,10 @@ set -ex
 
 
 %changelog
+* Thu Nov 12 11:15:58 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1:0.30.4-1
+- Update to 0.30.4
+- Add packaging BuildRequires and generate PEP 517 requirements dynamically
+
 * Thu Oct 22 12:07:06 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1:0.30.3-1
 - Update to 0.30.3
 
