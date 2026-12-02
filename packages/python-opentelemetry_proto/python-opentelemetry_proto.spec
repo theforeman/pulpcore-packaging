@@ -3,7 +3,7 @@
 %global pypi_name opentelemetry_proto
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        1.45.2
+Version:        1.45.3
 Release:        1%{?dist}
 Summary:        OpenTelemetry Python Proto.
 
@@ -49,6 +49,9 @@ set -ex
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Wed Dec  2 04:23:49 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.45.3-1
+- Update to 1.45.3
+
 * Fri Oct 30 13:52:27 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.45.2-1
 - Update to 1.45.2
 
