@@ -3,7 +3,7 @@
 %global pypi_name opentelemetry_exporter_http_transport
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.66b2
+Version:        0.66b3
 Release:        1%{?dist}
 Summary:        OpenTelemetry Exporters HTTP transport
 
@@ -67,5 +67,8 @@ set -ex
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Wed Dec  2 04:23:58 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.66b3-1
+- Update to 0.66b3
+
 * Fri Oct 30 2026 Odilon Sousa <osousa@redhat.com> - 0.66b2-1
 - Initial package.
