@@ -6,7 +6,7 @@
 %global srcname django
 
 Name:           python%{python3_pkgversion}-%{srcname}
-Version:        5.2.19
+Version:        5.2.20
 Release:        1%{?dist}
 Summary:        A high-level Python web framework that encourages rapid development and clean, pragmatic design
 
@@ -69,6 +69,9 @@ set -ex
 
 
 %changelog
+* Wed Dec  9 04:23:16 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 5.2.20-1
+- Update to 5.2.20
+
 * Thu Nov  5 21:20:04 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 5.2.19-1
 - Update to 5.2.19
 
