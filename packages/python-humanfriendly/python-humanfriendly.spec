@@ -5,8 +5,8 @@
 %global pypi_name humanfriendly
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        10.0
-Release:        10%{?dist}
+Version:        10.1
+Release:        1%{?dist}
 Summary:        Human friendly output for text interfaces using Python
 
 License:        MIT
@@ -51,6 +51,9 @@ set -ex
 
 
 %changelog
+* Wed Dec  9 04:23:03 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 10.1-1
+- Update to 10.1
+
 * Wed Jul 29 2026 Odilon Sousa <osousa@redhat.com> - 10.0-10
 - Bump release for EL10 rebuild
 
