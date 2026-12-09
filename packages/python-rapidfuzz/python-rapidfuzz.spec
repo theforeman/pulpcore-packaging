@@ -6,7 +6,7 @@
 %global pypi_name rapidfuzz
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.14.6
+Version:        3.14.7
 Release:        1%{?dist}
 Summary:        rapid fuzzy string matching
 
@@ -51,6 +51,9 @@ set -ex
 %{python3_sitearch}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Wed Dec  9 04:23:37 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.14.7-1
+- Update to 3.14.7
+
 * Thu Sep  3 21:39:55 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.14.6-1
 - Update to 3.14.6
 
