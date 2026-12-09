@@ -6,7 +6,7 @@
 %global src_name google_cloud_core
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        2.8.0
+Version:        2.9.0
 Release:        1%{?dist}
 Summary:        Google Cloud API client core library
 
@@ -59,6 +59,9 @@ set -ex
 
 
 %changelog
+* Wed Dec  9 04:23:14 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.9.0-1
+- Update to 2.9.0
+
 * Wed Oct 14 04:28:59 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.8.0-1
 - Update to 2.8.0
 
