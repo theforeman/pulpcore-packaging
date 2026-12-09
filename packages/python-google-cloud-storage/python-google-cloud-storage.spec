@@ -5,7 +5,7 @@
 %global pypi_name google-cloud-storage
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.17.1
+Version:        3.18.0
 Release:        1%{?dist}
 Summary:        Google Cloud Storage API client library
 
@@ -64,6 +64,9 @@ set -ex
 
 
 %changelog
+* Wed Dec  9 04:23:14 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.18.0-1
+- Update to 3.18.0
+
 * Sun Oct 18 04:26:18 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.17.1-1
 - Update to 3.17.1
 
