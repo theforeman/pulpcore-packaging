@@ -5,7 +5,7 @@
 %global pypi_name idna
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.20
+Version:        3.21
 Release:        1%{?dist}
 Summary:        Internationalized Domain Names in Applications (IDNA)
 
@@ -47,6 +47,9 @@ set -ex
 
 
 %changelog
+* Wed Dec  9 04:22:55 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.21-1
+- Update to 3.21
+
 * Fri Sep 18 14:13:12 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.20-1
 - Update to 3.20
 
