@@ -6,7 +6,7 @@
 %global srcname pyopenssl
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        26.4.0
+Version:        26.5.1
 Release:        1%{?dist}
 Summary:        Python wrapper module around the OpenSSL library
 
@@ -20,8 +20,8 @@ BuildRequires:  python%{python3_pkgversion}-setuptools
 
 
 Requires:       python%{python3_pkgversion}-cryptography >= 49.0.0
-Requires:       python%{python3_pkgversion}-cryptography < 51
-Requires:       python%{python3_pkgversion}-typing-extensions >= 4.9.0
+Requires:       python%{python3_pkgversion}-cryptography < 52
+Requires:       python%{python3_pkgversion}-typing-extensions >= 4.9
 
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
 
@@ -54,6 +54,9 @@ set -ex
 
 
 %changelog
+* Wed Dec  9 04:23:05 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 26.5.1-1
+- Update to 26.5.1
+
 * Thu Aug 27 2026 Odilon Sousa <osousa@redhat.com> - 26.4.0-1
 - Update to 26.4.0
 - Update cryptography requirement to >= 49.0.0, < 51 (upstream pyOpenSSL 26.4.0),
