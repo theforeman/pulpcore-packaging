@@ -5,8 +5,8 @@
 %global pypi_name inflection
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.5.1
-Release:        9%{?dist}
+Version:        0.6.1
+Release:        1%{?dist}
 Summary:        A port of Ruby on Rails inflector to Python
 
 License:        MIT
@@ -48,6 +48,9 @@ set -ex
 
 
 %changelog
+* Wed Dec  9 04:23:00 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.6.1-1
+- Update to 0.6.1
+
 * Wed Jul 29 2026 Odilon Sousa <osousa@redhat.com> - 0.5.1-9
 - Bump release for EL10 rebuild
 
