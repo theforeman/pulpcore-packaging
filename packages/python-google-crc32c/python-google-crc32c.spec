@@ -7,7 +7,7 @@
 %global pypi_name google-crc32c
 
 Name:          python%{python3_pkgversion}-%{pypi_name}
-Version:        1.9.0
+Version:        1.9.1
 Release:        1%{?dist}
 Summary:        A python wrapper of the C library 'Google CRC32C'
 BuildArch:      noarch
@@ -59,6 +59,9 @@ set -ex
 
 
 %changelog
+* Wed Dec  9 04:23:11 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.9.1-1
+- Update to 1.9.1
+
 * Wed Oct 14 04:29:03 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.9.0-1
 - Update to 1.9.0
 - Keep one PEP 621 dynamic field and defer license metadata to setup.cfg
