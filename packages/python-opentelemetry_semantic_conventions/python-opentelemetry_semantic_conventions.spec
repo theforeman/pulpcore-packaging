@@ -3,7 +3,7 @@
 %global pypi_name opentelemetry_semantic_conventions
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.66b2
+Version:        0.66b3
 Release:        1%{?dist}
 Summary:        OpenTelemetry Semantic Conventions
 
@@ -18,7 +18,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-pip
 BuildRequires:  python%{python3_pkgversion}-hatchling
 BuildRequires:  python%{python3_pkgversion}-tomli
-Requires:       python%{python3_pkgversion}-opentelemetry-api == 1.45.2
+Requires:       python%{python3_pkgversion}-opentelemetry-api == 1.45.3
 Requires:       python%{python3_pkgversion}-typing-extensions >= 4.5.0
 
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
@@ -50,6 +50,9 @@ set -ex
 
 
 %changelog
+* Wed Dec  9 04:23:11 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.66b3-1
+- Update to 0.66b3
+
 * Fri Oct 30 13:52:22 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.66b2-1
 - Update to 0.66b2
 
