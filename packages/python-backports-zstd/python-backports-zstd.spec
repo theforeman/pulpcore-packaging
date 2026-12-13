@@ -9,7 +9,7 @@
 %global srcname backports-zstd
 
 Name:           python%{python3_pkgversion}-%{srcname}
-Version:        1.8.0
+Version:        1.8.1
 Release:        1%{?dist}
 Summary:        Backport of the Python 3.14 compression.zstd module
 
@@ -43,6 +43,9 @@ sed -i 's/setuptools>=80/setuptools/' pyproject.toml
 sed -i 's/_SYSTEM_ZSTD = False/_SYSTEM_ZSTD = True/' setup.py
 
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
 set -ex
 %pyproject_wheel
@@ -60,6 +63,12 @@ set -ex
 
 
 %changelog
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 1.8.1-1
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+
+* Sun Dec 13 04:21:15 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.8.1-1
+- Update to 1.8.1
+
 * Wed Oct 14 04:28:57 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.8.0-1
 - Update to 1.8.0
 
