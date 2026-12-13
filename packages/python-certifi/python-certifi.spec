@@ -5,7 +5,7 @@
 %global pypi_name certifi
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        2026.10.23
+Version:        2026.11.20
 Release:        1%{?dist}
 Summary:        Python package for providing Mozilla's CA Bundle
 
@@ -36,6 +36,9 @@ set -ex
 rm -rf certifi/*.pem
 
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
 set -ex
 %pyproject_wheel
@@ -62,6 +65,12 @@ diff --ignore-blank-lines /etc/pki/tls/certs/ca-bundle.crt contents
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 2026.11.20-1
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+
+* Sun Dec 13 04:20:56 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2026.11.20-1
+- Update to 2026.11.20
+
 * Fri Oct 30 13:52:13 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2026.10.23-1
 - Update to 2026.10.23
 
