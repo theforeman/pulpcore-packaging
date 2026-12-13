@@ -6,8 +6,8 @@
 %global src_name email_validator
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        2.3.0
-Release:        2%{?dist}
+Version:        2.4.0
+Release:        1%{?dist}
 Summary:        A robust email address syntax and deliverability validation library
 
 License:        Unlicense
@@ -35,6 +35,9 @@ set -ex
 %autosetup -n %{src_name}-%{version}
 
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
 set -ex
 %pyproject_wheel
@@ -54,6 +57,12 @@ set -ex
 
 
 %changelog
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 2.4.0-1
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+
+* Sun Dec 13 04:21:03 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.4.0-1
+- Update to 2.4.0
+
 * Thu Jul 30 2026 Odilon Sousa <osousa@redhat.com> - 2.3.0-2
 - Bump release for EL10 rebuild
 
