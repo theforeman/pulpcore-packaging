@@ -6,7 +6,7 @@
 %global srcname django
 
 Name:           python%{python3_pkgversion}-%{srcname}
-Version:        5.2.19
+Version:        5.2.20
 Release:        1%{?dist}
 Summary:        A high-level Python web framework that encourages rapid development and clean, pragmatic design
 
@@ -52,6 +52,9 @@ for file in conf/project_template/manage.py-tpl ; do
 done
 popd
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
 set -ex
 %pyproject_wheel
@@ -69,6 +72,12 @@ set -ex
 
 
 %changelog
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 5.2.20-1
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+
+* Sun Dec 13 04:21:23 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 5.2.20-1
+- Update to 5.2.20
+
 * Thu Nov  5 21:20:04 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 5.2.19-1
 - Update to 5.2.19
 
