@@ -5,8 +5,8 @@
 %global pypi_name docutils
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.23
-Release:        2%{?dist}
+Version:        0.23.1
+Release:        1%{?dist}
 Summary:        Docutils -- Python Documentation Utilities
 
 License:        Public Domain and BSD and Python and GPLv3+
@@ -16,8 +16,8 @@ BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-pip
+BuildRequires:  python%{python3_pkgversion}-packaging
 BuildRequires:  python%{python3_pkgversion}-flit_core
-BuildRequires:  python%{python3_pkgversion}-flit_scm
 
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
 
@@ -30,6 +30,8 @@ Obsoletes:      python3.11-%{pypi_name} < %{version}-%{release}
 %prep
 set -ex
 %autosetup -n %{pypi_name}-%{version}
+# Allow the packaged Flit Core 4 release.
+sed -i 's/flit_core>=3\.11,<4/flit_core>=3.11/' pyproject.toml
 # Remove shebang from library files
 
 sed -i -e '/#! *\/usr\/bin\/.*/{1D}' $(grep -Erl '^#!.+python' docutils)
@@ -37,6 +39,8 @@ sed -i -e '/#! *\/usr\/bin\/.*/{1D}' $(grep -Erl '^#!.+python' docutils)
 # We want the licenses but don't need this build file
 rm -f licenses/docutils.conf
 
+%generate_buildrequires
+%pyproject_buildrequires -R
 
 
 %build
@@ -65,6 +69,11 @@ set -ex
 
 
 %changelog
+* Sun Dec 13 04:20:58 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.23.1-1
+- Update to 0.23.1
+- Generate build requirements and add packaging for pyproject helper
+- Permit Flit Core 4 and drop the unused flit_scm build dependency
+
 * Mon Jul 27 2026 Odilon Sousa <osousa@redhat.com> - 0.23-2
 - Bump release for EL10 rebuild
 
