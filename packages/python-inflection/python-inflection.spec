@@ -5,8 +5,8 @@
 %global pypi_name inflection
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.5.1
-Release:        9%{?dist}
+Version:        0.6.1
+Release:        1%{?dist}
 Summary:        A port of Ruby on Rails inflector to Python
 
 License:        MIT
@@ -15,7 +15,9 @@ Source0:        https://files.pythonhosted.org/packages/source/i/%{pypi_name}/%{
 BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires:  python%{python3_pkgversion}-pip
 BuildRequires:  python%{python3_pkgversion}-setuptools
+BuildRequires:  pyproject-rpm-macros
 
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
 
@@ -26,28 +28,43 @@ BuildRequires:  python%{python3_pkgversion}-setuptools
 %prep
 set -ex
 %autosetup -n %{pypi_name}-%{version}
+# Use the EL-provided setuptools and adapt PEP 639 metadata for its older version.
+sed -i 's/"setuptools>=77"/"setuptools"/' pyproject.toml
+sed -i 's/^license = "\(.*\)"/license = {text = "\1"}/' pyproject.toml
+sed -i '/^license-files/d' pyproject.toml
 # Remove bundled egg-info
 rm -rf %{pypi_name}.egg-info
 
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
 set -ex
-%py3_build
+%pyproject_wheel
 
 
 %install
 set -ex
-%py3_install
+%pyproject_install
 
 
 %files -n python%{python3_pkgversion}-%{pypi_name}
 %license LICENSE
 %doc README.rst
 %{python3_sitelib}/%{pypi_name}
-%{python3_sitelib}/%{pypi_name}-%{version}-py%{python3_version}.egg-info
+%{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 
 %changelog
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 0.6.1-1
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+- Use EL-provided setuptools and adapt the upstream build metadata for it
+- Build the pyproject-only release with pyproject wheel macros
+
+* Sun Dec 13 04:21:00 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.6.1-1
+- Update to 0.6.1
+
 * Wed Jul 29 2026 Odilon Sousa <osousa@redhat.com> - 0.5.1-9
 - Bump release for EL10 rebuild
 
