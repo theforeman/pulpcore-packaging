@@ -3,7 +3,7 @@
 %global pypi_name tomlkit
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.15.2
+Version:        0.15.3
 Release:        1%{?dist}
 Summary:        Style preserving TOML library
 
@@ -30,6 +30,9 @@ set -ex
 %autosetup -n %{pypi_name}-%{version}
 
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
 set -ex
 %pyproject_wheel
@@ -44,6 +47,12 @@ set -ex
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 0.15.3-1
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+
+* Sun Dec 13 04:21:08 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.15.3-1
+- Update to 0.15.3
+
 * Sun Oct 18 04:26:16 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.15.2-1
 - Update to 0.15.2
 
