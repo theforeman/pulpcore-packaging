@@ -5,7 +5,7 @@
 %global pypi_name idna
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.20
+Version:        3.22
 Release:        1%{?dist}
 Summary:        Internationalized Domain Names in Applications (IDNA)
 
@@ -30,6 +30,9 @@ set -ex
 %autosetup -n %{pypi_name}-%{version}
 
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
 set -ex
 %pyproject_wheel
@@ -47,6 +50,12 @@ set -ex
 
 
 %changelog
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.22-1
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+
+* Sun Dec 13 04:20:58 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.22-1
+- Update to 3.22
+
 * Fri Sep 18 14:13:12 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.20-1
 - Update to 3.20
 
