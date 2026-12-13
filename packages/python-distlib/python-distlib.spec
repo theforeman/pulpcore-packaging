@@ -3,7 +3,7 @@
 %global pypi_name distlib
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.4.4
+Version:        0.4.5
 Release:        1%{?dist}
 Summary:        Distlib is a library which implements low-level functions that relate to packaging and distribution of Python software.
 
@@ -49,6 +49,9 @@ set -ex
 
 
 %changelog
+* Sun Dec 13 04:21:05 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.4.5-1
+- Update to 0.4.5
+
 * Sun Oct 18 04:26:13 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.4.4-1
 - Update to 0.4.4
 
