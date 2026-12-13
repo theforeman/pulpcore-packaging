@@ -1,29 +1,13 @@
-From 6ac059d1bf3aeff87ec037c0e9fb5bf332bc7c1f Mon Sep 17 00:00:00 2001
 From: Odilon Sousa <osousa@redhat.com>
-Date: Thu, 27 Aug 2026 17:10:56 -0300
-Subject: [PATCH] Fix RHEL 9/10 setuptools ext-modules incompatibility
+Subject: [PATCH] Refresh RHEL 9/10 setuptools workaround for 3.3.10
 
-RHEL 9/10 setuptools does not support the (still experimental upstream)
-[tool.setuptools.ext-modules] pyproject.toml schema, so metadata generation
-fails with:
-
-  configuration error: `tool.setuptools` must not contain {'ext-modules'} properties
-
-Strip that whole table and supply the same packages/ext-modules/cmdclass
-config via a classic setup.py instead; the [project] table elsewhere is
-unaffected.
+The 3.3.10 sdist adds exclude-package-data under tool.setuptools. Remove
+all setuptools tables unsupported by the EL setuptools and preserve the
+C-source exclusion in the compatibility setup.py.
 ---
- pyproject.toml | 39 ---------------------------------------
- setup.py       | 25 +++++++++++++++++++++++++
- 2 files changed, 25 insertions(+), 39 deletions(-)
- create mode 100644 setup.py
-
-diff --git a/pyproject.toml b/pyproject.toml
-index 93b4fc1..35fdd21 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -63,42 +63,3 @@ Funding = "https://github.com/sponsors/dvarrazzo"
- [project.readme]
+@@ -65,46 +65,2 @@
  file = "README.rst"
  content-type = "text/x-rst"
 -
@@ -53,6 +37,11 @@ index 93b4fc1..35fdd21 100644
 -    "*.pyi",
 -]
 -
+-[tool.setuptools.exclude-package-data]
+-# The .c files are needed in the sdist (they are the ext-modules sources), but
+-# not in the wheels.
+-"*" = ["*.c"]
+-
 -# Note: these ext modules lack details such as libraries and directories.
 -# They are added by the 'psycopg_build_ext' build module.
 -[[tool.setuptools.ext-modules]]
@@ -65,12 +54,9 @@ index 93b4fc1..35fdd21 100644
 -
 -[tool.setuptools.cmdclass]
 -build_ext = "psycopg_build_ext.psycopg_build_ext"
-diff --git a/setup.py b/setup.py
-new file mode 100644
-index 0000000..c02f868
 --- /dev/null
 +++ b/setup.py
-@@ -0,0 +1,25 @@
+@@ -0,0 +1,26 @@
 +import os
 +import sys
 +
@@ -87,6 +73,7 @@ index 0000000..c02f868
 +        "psycopg_c": ["py.typed", "*.pyi", "*.pxd", "_psycopg/*.pxd", "pq/*.pxd"],
 +        "psycopg_binary": ["py.typed", "*.pyi"],
 +    },
++    exclude_package_data={"*": ["*.c"]},
 +    ext_modules=[
 +        Extension(
 +            "psycopg_c._psycopg",
