@@ -5,7 +5,7 @@
 %global pypi_name psycopg
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.3.8
+Version:        3.3.10
 Release:        1%{?dist}
 Summary:        PostgreSQL database adapter for Python
 
@@ -33,10 +33,16 @@ set -ex
 # Remove bundled egg-info
 rm -rf %{pypi_name}.egg-info
 
+# Use the EL-provided setuptools instead of the unavailable upstream minimum.
+sed -i 's/"setuptools>=80.3.1"/"setuptools"/' pyproject.toml
+
 # Fix PEP 639 license field (RHEL 9 setuptools does not support SPDX string format)
 sed -i 's/^license = "\(.*\)"/license = {text = "\1"}/' pyproject.toml
 sed -i '/^license-files/d' pyproject.toml
 
+
+%generate_buildrequires
+%pyproject_buildrequires
 
 %build
 set -ex
@@ -56,6 +62,13 @@ set -ex
 
 
 %changelog
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.3.10-1
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+- Use EL-provided setuptools by relaxing the upstream build-system requirement
+
+* Sun Dec 13 04:21:19 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.10-1
+- Update to 3.3.10
+
 * Thu Nov  5 21:20:02 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.8-1
 - Update to 3.3.8
 
