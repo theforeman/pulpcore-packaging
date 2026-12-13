@@ -5,7 +5,7 @@
 %global pypi_name platformdirs
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        4.14.5
+Version:        4.14.10
 Release:        1%{?dist}
 Summary:        A small Python module for determining appropriate platform-specific dirs, e
 
@@ -18,6 +18,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-hatchling
 BuildRequires:  python%{python3_pkgversion}-hatch_fancy_pypi_readme
 BuildRequires:  python%{python3_pkgversion}-hatch_vcs
+BuildRequires:  python%{python3_pkgversion}-sbom
 BuildRequires:  python%{python3_pkgversion}-pip
 BuildRequires:  python%{python3_pkgversion}-tomli
 
@@ -30,6 +31,10 @@ BuildRequires:  python%{python3_pkgversion}-tomli
 %prep
 set -ex
 %autosetup -n %{pypi_name}-%{version}
+
+
+%generate_buildrequires
+%pyproject_buildrequires
 
 
 %build
@@ -46,6 +51,10 @@ set -ex
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Sun Dec 13 04:21:27 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 4.14.10-1
+- Update to 4.14.10
+- Add the SBOM build requirement and generate requirements from pyproject.toml
+
 * Thu Nov  5 21:19:57 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 4.14.5-1
 - Update to 4.14.5
 
