@@ -5,7 +5,7 @@
 %global pypi_name psycopg_c
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.3.8
+Version:        3.3.10
 Release:        1%{?dist}
 Summary:        PostgreSQL database adapter for Python - C extension
 
@@ -18,6 +18,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-wheel >= 0.37
 BuildRequires:  pyproject-rpm-macros
+BuildRequires:  python%{python3_pkgversion}-packaging
 
 BuildRequires:  python%{python3_pkgversion}-Cython
 BuildRequires:  gcc
@@ -35,9 +36,16 @@ set -ex
 # Remove bundled egg-info
 rm -rf %{pypi_name}.egg-info
 
+# Use EL's available setuptools; upstream pins 84.1.0 for ext-modules handled by Patch0
+sed -i 's/"setuptools == 84.1.0"/"setuptools"/' pyproject.toml
+
 # Fix PEP 639 license field (RHEL 9 setuptools does not support SPDX string format)
 sed -i 's/^license = "\(.*\)"/license = {text = "\1"}/' pyproject.toml
 sed -i '/^license-files/d' pyproject.toml
+
+
+%generate_buildrequires
+%pyproject_buildrequires
 
 
 %build
@@ -58,6 +66,12 @@ set -ex
 
 
 %changelog
+* Sun Dec 13 04:21:08 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.10-1
+- Update to 3.3.10
+- Refresh the setuptools workaround for the 3.3.10 source layout
+- Add packaging for pyproject file processing and generate build requirements dynamically
+- Use the available EL setuptools after removing the ext-modules table
+
 * Thu Nov  5 21:28:55 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.8-1
 - Update to 3.3.8
 
