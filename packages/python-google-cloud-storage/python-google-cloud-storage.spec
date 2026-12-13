@@ -5,7 +5,7 @@
 %global pypi_name google-cloud-storage
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.17.1
+Version:        3.18.1
 Release:        1%{?dist}
 Summary:        Google Cloud Storage API client library
 
@@ -46,6 +46,9 @@ rm -rf %{pypi_name}.egg-info
 
 
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
 set -ex
 %pyproject_wheel
@@ -64,6 +67,12 @@ set -ex
 
 
 %changelog
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.18.1-1
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+
+* Sun Dec 13 04:21:05 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.18.1-1
+- Update to 3.18.1
+
 * Sun Oct 18 04:26:18 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.17.1-1
 - Update to 3.17.1
 
