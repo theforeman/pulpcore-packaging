@@ -6,7 +6,7 @@
 %global srcname markdown
 
 Name:           python%{python3_pkgversion}-%{srcname}
-Version:        3.11.3
+Version:        3.11.4
 Release:        1%{?dist}
 Summary:        Python implementation of Markdown
 
@@ -32,9 +32,14 @@ Obsoletes:      python3.11-%{srcname} < %{version}-%{release}
 %prep
 set -ex
 %autosetup -n %{srcname}-%{version}
+# Use the EL-provided setuptools instead of the unavailable upstream minimum.
+sed -i 's/"setuptools>=77.0"/"setuptools"/' pyproject.toml
 sed -i 's/^license = "\(.*\)"/license = {text = "\1"}/' pyproject.toml
 sed -i '/^license-files/d' pyproject.toml
 
+
+%generate_buildrequires
+%pyproject_buildrequires
 
 %build
 set -ex
@@ -52,6 +57,13 @@ set -ex
 
 
 %changelog
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.11.4-1
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+- Use EL-provided setuptools by relaxing the upstream build-system requirement
+
+* Sun Dec 13 04:21:01 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.11.4-1
+- Update to 3.11.4
+
 * Thu Nov  5 21:20:01 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.11.3-1
 - Update to 3.11.3
 
