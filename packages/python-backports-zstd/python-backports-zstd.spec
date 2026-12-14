@@ -10,7 +10,7 @@
 
 Name:           python%{python3_pkgversion}-%{srcname}
 Version:        1.8.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Backport of the Python 3.14 compression.zstd module
 
 License:        PSF-2.0
@@ -63,8 +63,8 @@ set -ex
 
 
 %changelog
-* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 1.8.1-1
-- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 1.8.1-2
+- Fix duplicate changelog entry from package update
 
 * Sun Dec 13 04:21:15 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.8.1-1
 - Update to 1.8.1
