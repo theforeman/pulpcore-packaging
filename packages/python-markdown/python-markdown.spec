@@ -7,7 +7,7 @@
 
 Name:           python%{python3_pkgversion}-%{srcname}
 Version:        3.11.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Python implementation of Markdown
 
 License:        BSD License
@@ -57,9 +57,8 @@ set -ex
 
 
 %changelog
-* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.11.4-1
-- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
-- Use EL-provided setuptools by relaxing the upstream build-system requirement
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.11.4-2
+- Fix duplicate changelog entry from package update
 
 * Sun Dec 13 04:21:01 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.11.4-1
 - Update to 3.11.4
