@@ -6,7 +6,7 @@
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
 Version:        2026.11.20
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Python package for providing Mozilla's CA Bundle
 
 License:        MPL-2.0
@@ -65,8 +65,8 @@ diff --ignore-blank-lines /etc/pki/tls/certs/ca-bundle.crt contents
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
-* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 2026.11.20-1
-- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 2026.11.20-2
+- Fix duplicate changelog entry from package update
 
 * Sun Dec 13 04:20:56 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2026.11.20-1
 - Update to 2026.11.20
