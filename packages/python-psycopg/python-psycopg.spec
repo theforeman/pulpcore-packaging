@@ -63,11 +63,9 @@ set -ex
 
 %changelog
 * Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.3.10-1
+- Update to 3.3.10
 - Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
 - Use EL-provided setuptools by relaxing the upstream build-system requirement
-
-* Sun Dec 13 04:21:19 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.10-1
-- Update to 3.3.10
 
 * Thu Nov  5 21:20:02 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.8-1
 - Update to 3.3.8
