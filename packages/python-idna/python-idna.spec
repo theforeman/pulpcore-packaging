@@ -6,7 +6,7 @@
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
 Version:        3.22
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Internationalized Domain Names in Applications (IDNA)
 
 License:        BSD-3-Clause
@@ -50,8 +50,8 @@ set -ex
 
 
 %changelog
-* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.22-1
-- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.22-2
+- Fix duplicate changelog entry from package update
 
 * Sun Dec 13 04:20:58 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.22-1
 - Update to 3.22
