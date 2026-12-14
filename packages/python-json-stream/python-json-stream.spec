@@ -54,10 +54,8 @@ set -ex
 
 %changelog
 * Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 2.5.5-1
-- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
-
-* Sun Dec 13 04:20:56 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.5.5-1
 - Update to 2.5.5
+- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
 
 * Fri Sep 18 14:13:49 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.5.1-1
 - Update to 2.5.1
