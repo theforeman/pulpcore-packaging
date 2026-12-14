@@ -6,7 +6,7 @@
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
 Version:        4.6.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A tool for signing and verifying Python package distributions
 
 License:        Apache-2.0
@@ -83,11 +83,8 @@ set -ex
 
 
 %changelog
-* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 4.6.0-1
-- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
-- Use the EL-provided uv-build by relaxing the upstream build-system minimum
-- Limit generated requirements to build dependencies; runtime requirements are explicit in the spec
-- Map the securesystemslib crypto extra to the existing RPM runtime dependencies
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 4.6.0-2
+- Fix duplicate changelog entry from package update
 
 * Sun Dec 13 04:21:01 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 4.6.0-1
 - Update to 4.6.0
