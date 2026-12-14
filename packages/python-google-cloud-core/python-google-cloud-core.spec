@@ -7,7 +7,7 @@
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
 Version:        2.9.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Google Cloud API client core library
 
 License:        Apache 2.0
@@ -62,8 +62,8 @@ set -ex
 
 
 %changelog
-* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 2.9.1-1
-- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 2.9.1-2
+- Fix duplicate changelog entry from package update
 
 * Sun Dec 13 04:21:20 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.9.1-1
 - Update to 2.9.1
