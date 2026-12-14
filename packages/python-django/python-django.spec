@@ -7,7 +7,7 @@
 
 Name:           python%{python3_pkgversion}-%{srcname}
 Version:        5.2.20
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A high-level Python web framework that encourages rapid development and clean, pragmatic design
 
 License:        BSD-3-Clause
@@ -72,8 +72,8 @@ set -ex
 
 
 %changelog
-* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 5.2.20-1
-- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 5.2.20-2
+- Fix duplicate changelog entry from package update
 
 * Sun Dec 13 04:21:23 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 5.2.20-1
 - Update to 5.2.20
