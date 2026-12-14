@@ -6,7 +6,7 @@
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
 Version:        0.6.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A port of Ruby on Rails inflector to Python
 
 License:        MIT
@@ -57,10 +57,8 @@ set -ex
 
 
 %changelog
-* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 0.6.1-1
-- Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
-- Use EL-provided setuptools and adapt the upstream build metadata for it
-- Build the pyproject-only release with pyproject wheel macros
+* Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 0.6.1-2
+- Fix duplicate changelog entry from package update
 
 * Sun Dec 13 04:21:00 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.6.1-1
 - Update to 0.6.1
