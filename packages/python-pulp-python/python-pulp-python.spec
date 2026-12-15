@@ -6,7 +6,7 @@
 %global src_name pulp_python
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.36.5
+Version:        3.36.8
 Release:        1%{?dist}
 Summary:        pulp-python plugin for the Pulp Project
 
@@ -19,6 +19,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-pip
 BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-wheel
+BuildRequires:  python%{python3_pkgversion}-packaging
 BuildRequires:  pyproject-rpm-macros
 
 Requires:       python%{python3_pkgversion}-bandersnatch >= 6.6.0
@@ -47,6 +48,9 @@ set -ex
 # Remove bundled egg-info
 rm -rf %{src_name}.egg-info
 
+%generate_buildrequires
+%pyproject_buildrequires -R
+
 %build
 set -ex
 %pyproject_wheel
@@ -63,6 +67,10 @@ set -ex
 
 
 %changelog
+* Tue Dec 15 21:01:30 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.36.8-1
+- Update to 3.36.8
+- Generate build requirements and add packaging for pyproject helper
+
 * Thu Nov  5 20:46:08 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.36.5-1
 - Update to 3.36.5
 
