@@ -5,7 +5,7 @@
 %global pypi_name pulpcore
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.118.7
+Version:        3.118.10
 Release:        1%{?dist}
 Summary:        Pulp Django Application and Related Modules
 
@@ -190,6 +190,9 @@ set -ex
 
 
 %changelog
+* Tue Dec 15 20:04:55 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.118.10-1
+- Update to 3.118.10
+
 * Wed Nov 11 2026 Odilon Sousa <osousa@redhat.com> - 3.118.7-1
 - Release python-pulpcore 3.118.7
 - Provide Python packaging for EL9 pyproject RPM metadata processing
