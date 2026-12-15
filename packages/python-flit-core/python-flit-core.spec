@@ -5,7 +5,7 @@
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
 Version:        4.2.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Distribution-building parts of Flit. See flit package for more information
 
 # Check if the automatically generated License and its spelling is correct for Fedora
@@ -19,11 +19,20 @@ BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-tomli
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python%{python3_pkgversion}-pip
+BuildRequires:  python%{python3_pkgversion}-packaging
 
 Requires:       pyproject-rpm-macros
 
 
 Provides:       %{pypi_name} = %{version}
+Provides:       flit-core = %{version}
+%if 0%{?rhel} >= 10
+Provides:       python3-flit-core = %{version}-%{release}
+Obsoletes:      python3-flit-core < %{version}-%{release}
+%else
+Provides:       python%{python3_pkgversion}-flit-core = %{version}-%{release}
+Obsoletes:      python%{python3_pkgversion}-flit-core < %{version}-%{release}
+%endif
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
 
 %description
@@ -33,6 +42,9 @@ Provides:       %{pypi_name} = %{version}
 %prep
 set -ex
 %autosetup -n %{pypi_name}-%{version}
+
+%generate_buildrequires
+%pyproject_buildrequires -R
 
 
 %build
@@ -52,6 +64,10 @@ set -ex
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Tue Dec 15 2026 Odilon Sousa <osousa@redhat.com> - 4.2.0-2
+- Provide hyphenated names and obsolete conflicting legacy RPMs
+- Generate build requirements and add packaging for pyproject helper
+
 * Fri Oct 30 13:52:31 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 4.2.0-1
 - Update to 4.2.0
 
