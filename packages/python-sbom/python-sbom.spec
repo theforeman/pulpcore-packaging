@@ -5,7 +5,7 @@
 
 Name:           python%{python3_pkgversion}-sbom
 Version:        0.3.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Generate Python package software bills of materials
 License:        MIT AND Apache-2.0
 URL:            https://github.com/tox-dev/python-sbom
@@ -27,10 +27,11 @@ Requires:       python%{python3_pkgversion}-installer >= 1.1
 Requires:       python%{python3_pkgversion}-packageurl-python >= 0.11.1
 Requires:       python%{python3_pkgversion}-packaging >= 26.3
 Requires:       python%{python3_pkgversion}-zipremove >= 0.10
-Requires:       python%{python3_pkgversion}-hatchling >= 1.28
 
 %description
 Python package SBOM support, including a Hatchling build hook.
+
+%pyproject_extras_subpkg -n python%{python3_pkgversion}-sbom hatch
 
 %prep
 %autosetup -n %{srcname}-%{version}
@@ -49,5 +50,9 @@ Python package SBOM support, including a Hatchling build hook.
 %{_bindir}/python-sbom
 
 %changelog
+* Tue Dec 15 2026 Odilon Sousa <osousa@redhat.com> - 0.3.1-2
+- Package the Hatchling extra as python3.12-sbom+hatch
+- Add the optional extra to the EL9 and EL10 pulpcore comps groups
+
 * Tue Nov 10 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.3.1-1
 - Add python-sbom Hatchling build hook for filelock
