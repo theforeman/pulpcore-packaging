@@ -5,7 +5,7 @@
 %global pypi_name google-resumable-media
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        2.11.0
+Version:        2.11.1
 Release:        1%{?dist}
 Summary:        Utilities for Google Media Downloads and Resumable Uploads
 
@@ -55,6 +55,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 16 04:17:10 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.11.1-1
+- Update to 2.11.1
+
 * Wed Oct 14 04:29:02 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.11.0-1
 - Update to 2.11.0
 
