@@ -5,7 +5,7 @@
 %global pypi_name google-api-core
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        2.46.1
+Version:        2.46.2
 Release:        1%{?dist}
 Summary:        Google API client core library
 
@@ -73,6 +73,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 16 04:17:05 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.46.2-1
+- Update to 2.46.2
+
 * Sun Dec 13 04:21:22 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.46.1-1
 - Update to 2.46.1
 
