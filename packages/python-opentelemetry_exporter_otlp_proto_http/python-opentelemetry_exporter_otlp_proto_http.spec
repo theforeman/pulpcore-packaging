@@ -4,7 +4,7 @@
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
 Version:        1.45.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        OpenTelemetry Collector Protobuf over HTTP Exporter
 
 # Check if the automatically generated License and its spelling is correct for Fedora
@@ -23,8 +23,8 @@ Requires:       python%{python3_pkgversion}-googleapis-common-protos >= 1.52
 Requires:       python%{python3_pkgversion}-googleapis-common-protos < 2
 Requires:       python%{python3_pkgversion}-opentelemetry_api >= 1.15
 Requires:       python%{python3_pkgversion}-opentelemetry_api < 2
-Requires:       python%{python3_pkgversion}-opentelemetry-exporter-http-transport == 0.66b3
-Requires:       python%{python3_pkgversion}-opentelemetry-exporter-otlp-common == 0.66b3
+Requires:       python%{python3_pkgversion}-opentelemetry_exporter_http_transport == 0.66b3
+Requires:       python%{python3_pkgversion}-opentelemetry_exporter_otlp_common == 0.66b3
 Requires:       python%{python3_pkgversion}-opentelemetry_exporter_otlp_proto_common == 1.45.3
 Requires:       python%{python3_pkgversion}-opentelemetry_proto == 1.45.3
 Requires:       python%{python3_pkgversion}-opentelemetry_sdk >= 1.45.3
@@ -61,6 +61,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 16 2026 Odilon Sousa <osousa@redhat.com> - 1.45.3-2
+- Use the RPM package names for the HTTP transport and OTLP common dependencies.
+
 * Sun Dec 13 04:21:01 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.45.3-1
 - Update to 1.45.3
 
