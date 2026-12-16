@@ -9,7 +9,7 @@
 %global srcname pbs_installer
 
 Name:           python%{python3_pkgversion}-%{srcname}
-Version:        2026.12.11
+Version:        2026.12.15
 Release:        1%{?dist}
 Summary:        Installer for Python Build Standalone
 BuildArch:      noarch
@@ -74,6 +74,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 16 04:17:14 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2026.12.15-1
+- Update to 2026.12.15
+
 * Sun Dec 13 04:21:09 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2026.12.11-1
 - Update to 2026.12.11
 
