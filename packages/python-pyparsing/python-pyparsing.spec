@@ -6,7 +6,7 @@
 %global pypi_name pyparsing
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.3.3
+Version:        3.3.4
 Release:        1%{?dist}
 Summary:        Python parsing module
 
@@ -16,7 +16,7 @@ Source0:        https://files.pythonhosted.org/packages/source/p/%{pypi_name}/%{
 
 BuildArch:      noarch
 BuildRequires:  python%{python3_pkgversion}-devel
-BuildRequires:  python%{python3_pkgversion}-flit-core
+BuildRequires:  python%{python3_pkgversion}-flit_core
 BuildRequires:  python%{python3_pkgversion}-pip
 BuildRequires:  pyproject-rpm-macros
 
@@ -25,6 +25,10 @@ BuildRequires:  pyproject-rpm-macros
 
 %description
 %{summary}
+
+
+%generate_buildrequires
+%pyproject_buildrequires -R
 
 
 %prep
@@ -49,6 +53,11 @@ set -ex
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Wed Dec 16 04:17:27 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.4-1
+- Update to 3.3.4
+- Generate build requirements with %pyproject_buildrequires, including packaging
+- Require the underscore-named Flit Core RPM to avoid the legacy package conflict
+
 * Wed Oct 14 04:28:53 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.3-1
 - Update to 3.3.3
 
