@@ -6,7 +6,7 @@
 %global src_name pulp_container
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        2.29.3
+Version:        2.29.4
 Release:        1%{?dist}
 Summary:        Container plugin for the Pulp Project
 
@@ -40,6 +40,10 @@ Obsoletes:      python3.11-%{pypi_name} < %{version}-%{release}
 %{summary}
 
 
+%generate_buildrequires
+%pyproject_buildrequires -R
+
+
 %prep
 set -ex
 %autosetup -n %{src_name}-%{version}
@@ -62,6 +66,10 @@ set -ex
 
 
 %changelog
+* Wed Dec 16 11:25:06 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.29.4-1
+- Update to 2.29.4
+- Generate build requirements with %pyproject_buildrequires, including packaging
+
 * Thu Oct 29 11:25:24 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.29.3-1
 - Update to 2.29.3
 
