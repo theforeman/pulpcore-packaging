@@ -4,7 +4,7 @@
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
 Version:        0.66b3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        OpenTelemetry OTLP HTTP export utilities
 
 License:        Apache-2.0
@@ -28,7 +28,7 @@ Requires:       python%{python3_pkgversion}-opentelemetry_sdk < 1.46
 %package -n python%{python3_pkgversion}-%{pypi_name}+http
 Summary:        HTTP extra for %{name}
 Requires:       %{name} = %{version}-%{release}
-Requires:       python%{python3_pkgversion}-opentelemetry_exporter_http_transport = 0.66b2
+Requires:       python%{python3_pkgversion}-opentelemetry_exporter_http_transport = 0.66b3
 
 %description -n python%{python3_pkgversion}-%{pypi_name}+http
 This metapackage installs the HTTP transport dependency for %{name}.
@@ -55,6 +55,9 @@ set -ex
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Wed Dec 16 2026 Odilon Sousa <osousa@redhat.com> - 0.66b3-2
+- Fix the HTTP extra to require transport 0.66b3.
+
 * Sun Dec 13 04:21:06 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.66b3-1
 - Update to 0.66b3
 
