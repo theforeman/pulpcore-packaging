@@ -9,8 +9,8 @@
 %global srcname backports-zstd
 
 Name:           python%{python3_pkgversion}-%{srcname}
-Version:        1.8.1
-Release:        2%{?dist}
+Version:        1.9.0
+Release:        1%{?dist}
 Summary:        Backport of the Python 3.14 compression.zstd module
 
 License:        PSF-2.0
@@ -63,6 +63,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 16 04:17:33 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.9.0-1
+- Update to 1.9.0
+
 * Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 1.8.1-2
 - Fix duplicate changelog entry from package update
 
