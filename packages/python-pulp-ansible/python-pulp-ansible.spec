@@ -7,7 +7,7 @@
 %global src_name pulp_ansible
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.30.4
+Version:        0.30.5
 Release:        1%{?dist}
 Epoch:          1
 Summary:        Pulp plugin to manage Ansible content, e.g. roles
@@ -74,6 +74,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 16 11:27:03 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1:0.30.5-1
+- Update to 0.30.5
+
 * Thu Nov 12 11:15:58 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1:0.30.4-1
 - Update to 0.30.4
 - Add packaging BuildRequires and generate PEP 517 requirements dynamically
