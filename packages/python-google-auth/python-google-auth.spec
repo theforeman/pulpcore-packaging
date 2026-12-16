@@ -5,7 +5,7 @@
 %global pypi_name google-auth
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        2.63.5
+Version:        2.63.7
 Release:        1%{?dist}
 Summary:        Google Authentication Library
 
@@ -54,6 +54,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 16 04:17:00 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.63.7-1
+- Update to 2.63.7
+
 * Sun Dec 13 04:21:16 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.63.5-1
 - Update to 2.63.5
 
