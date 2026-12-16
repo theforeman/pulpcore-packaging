@@ -7,7 +7,7 @@
 %global srcname pyyaml
 
 Name:           python%{python3_pkgversion}-%{srcname}
-Version:        6.0.4
+Version:        6.0.5
 Release:        1%{?dist}
 Summary:        YAML parser and emitter for Python
 
@@ -55,6 +55,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 16 04:17:23 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 6.0.5-1
+- Update to 6.0.5
+
 * Sun Dec 13 04:21:03 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 6.0.4-1
 - Update to 6.0.4
 
