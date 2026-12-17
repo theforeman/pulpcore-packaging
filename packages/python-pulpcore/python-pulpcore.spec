@@ -5,7 +5,7 @@
 %global pypi_name pulpcore
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.118.10
+Version:        3.118.11
 Release:        1%{?dist}
 Summary:        Pulp Django Application and Related Modules
 
@@ -34,7 +34,7 @@ Requires:       python%{python3_pkgversion}-backoff < 2.3
 Requires:       python%{python3_pkgversion}-click >= 8.1.0
 Requires:       python%{python3_pkgversion}-click < 8.6
 Requires:       python%{python3_pkgversion}-cryptography >= 49.0.0
-Requires:       python%{python3_pkgversion}-cryptography < 51.0
+Requires:       python%{python3_pkgversion}-cryptography < 52.0
 Requires:       python%{python3_pkgversion}-django >= 5.2.0
 Requires:       python%{python3_pkgversion}-django < 5.3
 Requires:       python%{python3_pkgversion}-django-filter >= 24.3
@@ -190,6 +190,9 @@ set -ex
 
 
 %changelog
+* Thu Dec 17 12:26:32 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.118.11-1
+- Update to 3.118.11
+
 * Tue Dec 15 20:04:55 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.118.10-1
 - Update to 3.118.10
 
