@@ -1,4 +1,4 @@
-pulpcore==3.118.11
+pulpcore==3.118.12
 pulp-container==2.29.4
 pulp-deb==3.11.1
 pulp-rpm==3.39.5
