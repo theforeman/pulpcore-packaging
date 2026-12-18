@@ -5,7 +5,7 @@
 %global pypi_name pulpcore
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.118.11
+Version:        3.118.12
 Release:        1%{?dist}
 Summary:        Pulp Django Application and Related Modules
 
@@ -190,6 +190,9 @@ set -ex
 
 
 %changelog
+* Fri Dec 18 18:21:55 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.118.12-1
+- Update to 3.118.12
+
 * Thu Dec 17 12:26:32 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.118.11-1
 - Update to 3.118.11
 
