@@ -58,6 +58,8 @@ copr_projects:
             - python3.12-pip
           external_repos:
             - "{{ pulpcore_staging }}/rhel-{{ rhel_9 }}-x86_64"
+            # PILOT BOOTSTRAP ONLY; replace after cargolock2rpm-macros is in Foreman COPR.
+            - "https://download.copr.fedorainfracloud.org/results/odilhao/cargolock2rpm/rhel-{{ rhel_9 }}-x86_64"
         - name: "rhel-{{ rhel_10 }}-x86_64"
           comps_file: "{{ inventory_dir }}/comps/comps-pulpcore-el{{ rhel_10 }}.xml"
           buildroot_packages:
@@ -68,6 +70,8 @@ copr_projects:
             - python3.12-pip
           external_repos:
             - "{{ pulpcore_staging }}/rhel-{{ rhel_10 }}-x86_64"
+            # PILOT BOOTSTRAP ONLY; replace after cargolock2rpm-macros is in Foreman COPR.
+            - "https://download.copr.fedorainfracloud.org/results/odilhao/cargolock2rpm/rhel-{{ rhel_10 }}-x86_64"
 
 repoclosures:
   hosts:
