@@ -5,7 +5,7 @@
 %global pypi_name bracex
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.3
+Version:        3.4
 Release:        1%{?dist}
 Summary:        Bash style brace expander
 
@@ -46,6 +46,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 23 04:18:31 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.4-1
+- Update to 3.4
+
 * Wed Dec 16 04:17:08 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3-1
 - Update to 3.3
 
