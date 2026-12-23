@@ -5,8 +5,8 @@
 %global pypi_name protobuf
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        7.37.0
-Release:        2%{?dist}
+Version:        7.37.1
+Release:        1%{?dist}
 Summary:        Protocol Buffers
 
 License:        BSD-3-Clause
@@ -50,6 +50,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 23 04:18:37 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 7.37.1-1
+- Update to 7.37.1
+
 * Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 7.37.0-2
 - Fix duplicate changelog entry from package update
 
