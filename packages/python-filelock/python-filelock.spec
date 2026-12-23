@@ -5,7 +5,7 @@
 %global pypi_name filelock
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        4.5.2
+Version:        4.7.0
 Release:        1%{?dist}
 Summary:        A platform independent file lock
 
@@ -48,6 +48,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 23 04:18:45 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 4.7.0-1
+- Update to 4.7.0
+
 * Sun Dec 13 04:21:31 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 4.5.2-1
 - Update to 4.5.2
 
