@@ -5,7 +5,7 @@
 %global pypi_name s3transfer
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.19.4
+Version:        0.19.5
 Release:        1%{?dist}
 Summary:        An Amazon S3 Transfer Manager
 
@@ -50,6 +50,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 23 04:18:38 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.19.5-1
+- Update to 0.19.5
+
 * Wed Dec 16 04:17:11 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.19.4-1
 - Update to 0.19.4
 
