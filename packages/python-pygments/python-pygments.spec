@@ -7,7 +7,7 @@
 %global srcname pygments
 
 Name:           python%{python3_pkgversion}-%{srcname}
-Version:        2.21.0
+Version:        2.21.1
 Release:        1%{?dist}
 Summary:        Pygments is a syntax highlighting package written in Python
 
@@ -50,6 +50,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 23 04:18:37 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.21.1-1
+- Update to 2.21.1
+
 * Thu Sep  3 21:40:14 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.21.0-1
 - Update to 2.21.0
 
