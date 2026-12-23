@@ -7,7 +7,7 @@
 %global src_name django_import_export
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        4.4.7
+Version:        4.4.8
 Release:        1%{?dist}
 Summary:        Django application and library for importing and exporting data with included admin integration
 
@@ -61,6 +61,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 23 04:18:32 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 4.4.8-1
+- Update to 4.4.8
+
 * Sun Dec 13 04:21:37 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 4.4.7-1
 - Update to 4.4.7
 
