@@ -5,7 +5,7 @@
 %global pypi_name docutils
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.23.1
+Version:        0.23.2
 Release:        1%{?dist}
 Summary:        Docutils -- Python Documentation Utilities
 
@@ -69,6 +69,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 23 04:19:01 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.23.2-1
+- Update to 0.23.2
+
 * Sun Dec 13 04:20:58 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.23.1-1
 - Update to 0.23.1
 - Generate build requirements and add packaging for pyproject helper
