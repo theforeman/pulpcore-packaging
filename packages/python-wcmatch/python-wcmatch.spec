@@ -5,7 +5,7 @@
 %global pypi_name wcmatch
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        13.0.1
+Version:        13.0.2
 Release:        1%{?dist}
 Summary:        Wildcard/glob file name matcher
 
@@ -19,7 +19,7 @@ BuildRequires:  python%{python3_pkgversion}-pip
 BuildRequires:  python%{python3_pkgversion}-hatchling
 BuildRequires:  python%{python3_pkgversion}-tomli
 
-Requires:       python%{python3_pkgversion}-bracex >= 3.3
+Requires:       python%{python3_pkgversion}-bracex >= 3.4
 
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
 
@@ -47,6 +47,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 23 04:19:01 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 13.0.2-1
+- Update to 13.0.2
+
 * Wed Dec 16 04:17:11 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 13.0.1-1
 - Update to 13.0.1
 
