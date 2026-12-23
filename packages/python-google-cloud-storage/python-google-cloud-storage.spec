@@ -5,8 +5,8 @@
 %global pypi_name google-cloud-storage
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.18.1
-Release:        2%{?dist}
+Version:        3.18.2
+Release:        1%{?dist}
 Summary:        Google Cloud Storage API client library
 
 License:        Apache 2.0
@@ -67,6 +67,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 23 04:18:30 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.18.2-1
+- Update to 3.18.2
+
 * Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.18.1-2
 - Fix duplicate changelog entry from package update
 
