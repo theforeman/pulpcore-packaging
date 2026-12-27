@@ -5,7 +5,7 @@
 %global pypi_name psycopg
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.3.10
+Version:        3.3.11
 Release:        1%{?dist}
 Summary:        PostgreSQL database adapter for Python
 
@@ -62,6 +62,9 @@ set -ex
 
 
 %changelog
+* Sun Dec 27 04:18:02 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.11-1
+- Update to 3.3.11
+
 * Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.3.10-1
 - Update to 3.3.10
 - Add generated BuildRequires because EL9 AppStream pyproject macros do not require python3.12-packaging
