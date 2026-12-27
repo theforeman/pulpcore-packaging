@@ -6,8 +6,8 @@
 %global srcname markdown
 
 Name:           python%{python3_pkgversion}-%{srcname}
-Version:        3.11.4
-Release:        2%{?dist}
+Version:        3.11.5
+Release:        1%{?dist}
 Summary:        Python implementation of Markdown
 
 License:        BSD License
@@ -57,6 +57,9 @@ set -ex
 
 
 %changelog
+* Sun Dec 27 04:17:57 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.11.5-1
+- Update to 3.11.5
+
 * Mon Dec 14 2026 Odilon Sousa <osousa@redhat.com> - 3.11.4-2
 - Fix duplicate changelog entry from package update
 
