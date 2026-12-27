@@ -5,7 +5,7 @@
 %global pypi_name psycopg_c
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        3.3.10
+Version:        3.3.11
 Release:        1%{?dist}
 Summary:        PostgreSQL database adapter for Python - C extension
 
@@ -66,6 +66,9 @@ set -ex
 
 
 %changelog
+* Sun Dec 27 04:18:04 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.11-1
+- Update to 3.3.11
+
 * Sun Dec 13 04:21:08 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 3.3.10-1
 - Update to 3.3.10
 - Refresh the setuptools workaround for the 3.3.10 source layout
