@@ -5,7 +5,7 @@
 %global pypi_name soupsieve
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        4.1.5
+Version:        4.1.6
 Release:        1%{?dist}
 Summary:        A modern CSS selector implementation for Beautiful Soup
 
@@ -44,6 +44,9 @@ set -ex
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Sun Dec 27 04:19:02 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 4.1.6-1
+- Update to 4.1.6
+
 * Sun Dec 13 04:21:15 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 4.1.5-1
 - Update to 4.1.5
 
