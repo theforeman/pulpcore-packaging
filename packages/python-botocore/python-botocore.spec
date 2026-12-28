@@ -5,8 +5,8 @@
 %global pypi_name botocore
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        1.45.1
-Release:        2%{?dist}
+Version:        1.45.8
+Release:        1%{?dist}
 Summary:        Low-level, data-driven core of boto 3
 
 License:        Apache License 2.0
@@ -61,6 +61,9 @@ set -ex
 
 
 %changelog
+* Mon Dec 28 14:12:52 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.45.8-1
+- Update to 1.45.8
+
 * Thu Dec 24 2026 Jakub Duchek <jakduch@seznam.cz> - 1.45.1-2
 - Use the native epoch-aware dateutil provider on EL10
 
