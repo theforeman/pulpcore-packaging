@@ -6,7 +6,7 @@
 %global srcname annotated_types
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.8.0
+Version:        0.9.0
 Release:        1%{?dist}
 Summary:        Data validation using Python type hints
 
@@ -45,6 +45,9 @@ set -ex
 %{python3_sitelib}/%{srcname}-%{version}.dist-info/
 
 %changelog
+* Mon Dec 28 14:12:49 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.9.0-1
+- Update to 0.9.0
+
 * Tue Aug 11 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.8.0-1
 - Update to 0.8.0
 
