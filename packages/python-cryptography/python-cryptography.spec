@@ -12,45 +12,55 @@ Version:        51.0.1
 Release:        1%{?dist}
 Summary:        cryptography is a package which provides cryptographic recipes and primitives to Python developers
 
-License:        BSD or Apache License, Version 2.0
+# Aggregate SPDX expression: package (BSD-3-Clause OR Apache-2.0) AND the
+# 33 vendored crates (per-crate expressions preserved; MIT/Apache-2.0
+# spellings normalized to MIT OR Apache-2.0). Verify against the cargo
+# license summary printed in the build log.
+License:        (BSD-3-Clause OR Apache-2.0) AND Apache-2.0 AND (Apache-2.0 OR GPL-2.0-only) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception) AND BSD-3-Clause AND MIT AND (MIT OR Apache-2.0) AND ((MIT OR Apache-2.0) AND Unicode-3.0)
 URL:            https://github.com/pyca/cryptography
 Source0:        https://files.pythonhosted.org/packages/source/c/%{pypi_name}/%{pypi_name}-%{version}.tar.gz
 # BEGIN cargolock2rpm sources
-Source1: https://static.crates.io/crates/asn1/asn1-0.25.1.crate
-Source2: https://static.crates.io/crates/asn1_derive/asn1_derive-0.25.1.crate
-Source3: https://static.crates.io/crates/base64/base64-0.23.1.crate
-Source4: https://static.crates.io/crates/bitflags/bitflags-2.13.2.crate
-Source5: https://static.crates.io/crates/cc/cc-1.12.0.crate
-Source6: https://static.crates.io/crates/cfg-if/cfg-if-1.0.5.crate
-Source7: https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.16.crate
-Source8: https://static.crates.io/crates/foreign-types/foreign-types-0.3.2.crate
-Source9: https://static.crates.io/crates/foreign-types-shared/foreign-types-shared-0.1.1.crate
-Source10: https://static.crates.io/crates/heck/heck-0.5.0.crate
-Source11: https://static.crates.io/crates/itoa/itoa-1.0.19.crate
-Source12: https://static.crates.io/crates/libc/libc-0.2.191.crate
-Source13: https://static.crates.io/crates/once_cell/once_cell-1.21.4.crate
-Source14: https://static.crates.io/crates/openssl/openssl-0.10.82.crate
-Source15: https://static.crates.io/crates/openssl-macros/openssl-macros-0.1.1.crate
-Source16: https://static.crates.io/crates/openssl-sys/openssl-sys-0.9.118.crate
-Source17: https://static.crates.io/crates/pem/pem-4.0.0.crate
-Source18: https://static.crates.io/crates/pkg-config/pkg-config-0.3.34.crate
-Source19: https://static.crates.io/crates/portable-atomic/portable-atomic-1.15.0.crate
-Source20: https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.107.crate
-Source21: https://static.crates.io/crates/pyo3/pyo3-0.30.1.crate
-Source22: https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.30.1.crate
-Source23: https://static.crates.io/crates/pyo3-ffi/pyo3-ffi-0.30.1.crate
-Source24: https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.30.1.crate
-Source25: https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.30.1.crate
-Source26: https://static.crates.io/crates/quote/quote-1.0.47.crate
-Source27: https://static.crates.io/crates/self_cell/self_cell-1.3.0.crate
-Source28: https://static.crates.io/crates/shlex/shlex-2.0.1.crate
-Source29: https://static.crates.io/crates/syn/syn-2.0.119.crate
-Source30: https://static.crates.io/crates/syn/syn-3.0.10.crate
-Source31: https://static.crates.io/crates/target-lexicon/target-lexicon-0.13.6.crate
-Source32: https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.27.crate
-Source33: https://static.crates.io/crates/vcpkg/vcpkg-0.2.15.crate
-Source34: python-cryptography-51.0.1-cargo-checksums.txt
-Source35: python-cryptography-51.0.1-Cargo.lock
+# Source1 (checksums manifest) is consumed by the cargolock2rpm prep macro.
+# Source2 (Cargo.lock copy) is provenance/documentation only: the exact lock
+# the vendoring was generated from. The build uses the sdist's own lockfile;
+# any drift is caught by cargo's checksum verification against
+# .cargo-checksum.json. Metadata lines are macro-named so updates don't
+# touch them; the crate Sources below follow the lock resolution.
+Source1: %{pypi_name}-%{version}-cargo-checksums.txt
+Source2: %{pypi_name}-%{version}-Cargo.lock
+Source3: https://static.crates.io/crates/asn1/asn1-0.25.1.crate
+Source4: https://static.crates.io/crates/asn1_derive/asn1_derive-0.25.1.crate
+Source5: https://static.crates.io/crates/base64/base64-0.23.1.crate
+Source6: https://static.crates.io/crates/bitflags/bitflags-2.13.2.crate
+Source7: https://static.crates.io/crates/cc/cc-1.12.0.crate
+Source8: https://static.crates.io/crates/cfg-if/cfg-if-1.0.5.crate
+Source9: https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.16.crate
+Source10: https://static.crates.io/crates/foreign-types/foreign-types-0.3.2.crate
+Source11: https://static.crates.io/crates/foreign-types-shared/foreign-types-shared-0.1.1.crate
+Source12: https://static.crates.io/crates/heck/heck-0.5.0.crate
+Source13: https://static.crates.io/crates/itoa/itoa-1.0.19.crate
+Source14: https://static.crates.io/crates/libc/libc-0.2.191.crate
+Source15: https://static.crates.io/crates/once_cell/once_cell-1.21.4.crate
+Source16: https://static.crates.io/crates/openssl/openssl-0.10.82.crate
+Source17: https://static.crates.io/crates/openssl-macros/openssl-macros-0.1.1.crate
+Source18: https://static.crates.io/crates/openssl-sys/openssl-sys-0.9.118.crate
+Source19: https://static.crates.io/crates/pem/pem-4.0.0.crate
+Source20: https://static.crates.io/crates/pkg-config/pkg-config-0.3.34.crate
+Source21: https://static.crates.io/crates/portable-atomic/portable-atomic-1.15.0.crate
+Source22: https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.107.crate
+Source23: https://static.crates.io/crates/pyo3/pyo3-0.30.1.crate
+Source24: https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.30.1.crate
+Source25: https://static.crates.io/crates/pyo3-ffi/pyo3-ffi-0.30.1.crate
+Source26: https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.30.1.crate
+Source27: https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.30.1.crate
+Source28: https://static.crates.io/crates/quote/quote-1.0.47.crate
+Source29: https://static.crates.io/crates/self_cell/self_cell-1.3.0.crate
+Source30: https://static.crates.io/crates/shlex/shlex-2.0.1.crate
+Source31: https://static.crates.io/crates/syn/syn-2.0.119.crate
+Source32: https://static.crates.io/crates/syn/syn-3.0.10.crate
+Source33: https://static.crates.io/crates/target-lexicon/target-lexicon-0.13.6.crate
+Source34: https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.27.crate
+Source35: https://static.crates.io/crates/vcpkg/vcpkg-0.2.15.crate
 # END cargolock2rpm sources
 
 	
@@ -67,7 +77,7 @@ BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python%{python3_pkgversion}-packaging
 
 BuildRequires:  rust-toolset
-BuildRequires:  cargolock2rpm-macros
+BuildRequires:  cargolock2rpm-macros >= 0.1.5
 BuildRequires:  openssl-devel
 BuildRequires:  gcc
 
@@ -98,7 +108,14 @@ sed -i '/^license-files/d' pyproject.toml
 %build
 set -ex
 %pyproject_wheel
+# generate cargo-vendor.txt after the Rust build step (packaging guidelines:
+# the build section, not prep)
 %cargo_vendor_manifest
+# bundled-crate license inventory: summary goes to the build log, the
+# full expression to LICENSE.dependencies (rust2rpm-style; texts are
+# still shipped inside the vendored crates themselves)
+%{cargo_license_summary}
+%{cargo_license} > LICENSE.dependencies
 
 
 %install
@@ -107,6 +124,7 @@ set -ex
 
 %files -n python%{python3_pkgversion}-%{pypi_name}
 %license cargo-vendor.txt
+%license LICENSE.dependencies
 %{python3_sitearch}/%{pypi_name}
 %{python3_sitearch}/%{pypi_name}-%{version}.dist-info/
 
