@@ -87,6 +87,10 @@ BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python%{python3_pkgversion}-packaging
 
 BuildRequires:  rust-toolset
+# versioned so a repo shuffle can't satisfy it with an older macros
+# package; the repo must serve a NUMERIC version (tag-style "v0.1.x" NVRs
+# sort below numeric floors in rpmvercmp — the COPR builds are numeric
+# since 0.1.8)
 BuildRequires:  cargolock2rpm-macros >= 0.1.5
 BuildRequires:  openssl-devel
 BuildRequires:  gcc
