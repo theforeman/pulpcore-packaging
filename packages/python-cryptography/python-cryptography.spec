@@ -121,6 +121,11 @@ sed -i '/^license-files/d' pyproject.toml
 
 %build
 set -ex
+# link the Rust openssl bindings against the system (RHEL) OpenSSL; fail
+# loudly rather than ever compiling a vendored one (parity with CS10)
+export OPENSSL_NO_VENDOR=1
+# maturin invokes cargo directly, so RUSTFLAGS must be exported explicitly
+export RUSTFLAGS="%{build_rustflags}"
 %pyproject_wheel
 # generate cargo-vendor.txt after the Rust build step (packaging guidelines:
 # the build section, not prep)
