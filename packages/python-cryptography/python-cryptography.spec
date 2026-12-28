@@ -12,11 +12,21 @@ Version:        51.0.1
 Release:        1%{?dist}
 Summary:        cryptography is a package which provides cryptographic recipes and primitives to Python developers
 
-# Aggregate SPDX expression: package (BSD-3-Clause OR Apache-2.0) AND the
-# 33 vendored crates (per-crate expressions preserved; MIT/Apache-2.0
-# spellings normalized to MIT OR Apache-2.0). Verify against the cargo
-# license summary printed in the build log.
-License:        (BSD-3-Clause OR Apache-2.0) AND Apache-2.0 AND (Apache-2.0 OR GPL-2.0-only) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception) AND BSD-3-Clause AND MIT AND (MIT OR Apache-2.0) AND ((MIT OR Apache-2.0) AND Unicode-3.0)
+# BEGIN cargolock2rpm license
+# package license: (BSD-3-Clause OR Apache-2.0)
+# Generated from 33 vendored crates; verify against the cargo license
+# summary printed in the build log. Do not edit manually.
+# Distinct expressions:
+# (MIT OR Apache-2.0) AND Unicode-3.0
+# Apache-2.0
+# Apache-2.0 OR GPL-2.0-only
+# Apache-2.0 OR MIT
+# Apache-2.0 WITH LLVM-exception
+# BSD-3-Clause
+# MIT
+# MIT OR Apache-2.0
+License:        (BSD-3-Clause OR Apache-2.0) AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND Apache-2.0 AND (Apache-2.0 OR GPL-2.0-only) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception) AND BSD-3-Clause AND MIT AND (MIT OR Apache-2.0)
+# END cargolock2rpm license
 URL:            https://github.com/pyca/cryptography
 Source0:        https://files.pythonhosted.org/packages/source/c/%{pypi_name}/%{pypi_name}-%{version}.tar.gz
 # BEGIN cargolock2rpm sources
