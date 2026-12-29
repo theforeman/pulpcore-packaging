@@ -6,8 +6,8 @@
 %global srcname pulp_glue_deb
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.5.0
-Release:        2%{?dist}
+Version:        0.6.0
+Release:        1%{?dist}
 Summary:        Version agnostic glue library to talk to pulpcore's REST API. (deb plugin)
 
 # Check if the automatically generated License and its spelling is correct for Fedora
@@ -23,7 +23,7 @@ BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-wheel
 BuildRequires:  pyproject-rpm-macros
 
-Requires:       python%{python3_pkgversion}-pulp-glue >= 0.23.2
+Requires:       python%{python3_pkgversion}-pulp-glue >= 0.32.4
 Requires:       python%{python3_pkgversion}-pulp-glue < 0.42
 
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
@@ -56,6 +56,9 @@ set -ex
 %{python3_sitelib}/%{srcname}-%{version}.dist-info/
 
 %changelog
+* Tue Dec 29 13:44:23 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.6.0-1
+- Update to 0.6.0
+
 * Wed Nov 11 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.5.0-2
 - Allow pulp-glue 0.41 series after compatibility validation
 
