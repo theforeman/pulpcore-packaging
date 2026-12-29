@@ -7,7 +7,7 @@
 %global pypi_name_u pulp_cli
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        0.41.1
+Version:        0.41.2
 Release:        1%{?dist}
 Summary:        Command line interface to talk to pulpcore's REST API
 
@@ -25,7 +25,7 @@ BuildRequires:  pyproject-rpm-macros
 
 Requires:       python%{python3_pkgversion}-click >= 8.0.0
 Requires:       python%{python3_pkgversion}-click < 8.6
-Requires:       python%{python3_pkgversion}-pulp-glue == 0.41.1
+Requires:       python%{python3_pkgversion}-pulp-glue == 0.41.2
 Requires:       python%{python3_pkgversion}-PyYAML >= 5.3
 Requires:       python%{python3_pkgversion}-PyYAML < 6.1
 Requires:       python%{python3_pkgversion}-schema >= 0.7.5
@@ -68,6 +68,9 @@ set -ex
 
 
 %changelog
+* Tue Dec 29 13:44:09 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 0.41.2-1
+- Update to 0.41.2
+
 * Wed Nov 11 2026 Odilon Sousa <osousa@redhat.com> - 0.41.1-1
 - Release python-pulp-cli 0.41.1
 - Ensure Python packaging is available to pyproject RPM macros on EL9
