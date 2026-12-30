@@ -5,7 +5,7 @@
 %global pypi_name boto3
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        1.45.8
+Version:        1.45.10
 Release:        1%{?dist}
 Summary:        The AWS SDK for Python
 
@@ -17,7 +17,7 @@ BuildArch:      noarch
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
 
-Requires:       python%{python3_pkgversion}-botocore >= 1.45.8
+Requires:       python%{python3_pkgversion}-botocore >= 1.45.10
 Requires:       python%{python3_pkgversion}-botocore < 1.46.0
 Requires:       python%{python3_pkgversion}-jmespath >= 0.7.1
 Requires:       python%{python3_pkgversion}-jmespath < 2.0.0
@@ -55,6 +55,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 30 04:18:39 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.45.10-1
+- Update to 1.45.10
+
 * Mon Dec 28 14:12:40 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.45.8-1
 - Update to 1.45.8
 
