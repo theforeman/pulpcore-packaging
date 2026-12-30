@@ -5,8 +5,8 @@
 %global pypi_name multidict
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        6.7.1
-Release:        2%{?dist}
+Version:        7.0.0
+Release:        1%{?dist}
 Summary:        multidict implementation
 
 License:        Apache 2
@@ -47,6 +47,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 30 04:18:41 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 7.0.0-1
+- Update to 7.0.0
+
 * Wed Jul 29 2026 Odilon Sousa <osousa@redhat.com> - 6.7.1-2
 - Bump release for EL10 rebuild
 
