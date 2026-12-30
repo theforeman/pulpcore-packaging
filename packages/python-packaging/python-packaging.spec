@@ -5,7 +5,7 @@
 %global pypi_name packaging
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        26.3
+Version:        26.4
 Release:        1%{?dist}
 Summary:        Core utilities for Python packages
 
@@ -22,7 +22,6 @@ BuildRequires:  pyproject-rpm-macros
 
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
 Conflicts:      python%{python3_pkgversion}-pyparsing = 3.0.5
-Requires:       python%{python3_pkgversion}-pyparsing >= 2.0.2
 
 
 %description
@@ -54,6 +53,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 30 04:18:36 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 26.4-1
+- Update to 26.4
+
 * Tue Nov 10 2026 Odilon Sousa <osousa@redhat.com> - 26.3-1
 - Release python-packaging 26.3
 
