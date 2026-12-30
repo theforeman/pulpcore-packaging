@@ -4,7 +4,7 @@
 
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        21.14.5
+Version:        21.19.0
 Release:        1%{?dist}
 Summary:        A tool for creating isolated virtual python environments.
 
@@ -21,13 +21,13 @@ BuildRequires:  python%{python3_pkgversion}-hatch_vcs
 BuildRequires:  python%{python3_pkgversion}-hatchling
 BuildRequires:  python%{python3_pkgversion}-tomli
 
-Requires:  python%{python3_pkgversion}-discovery >= 1.6
-Requires:  python%{python3_pkgversion}-distlib >= 0.3.7
+Requires:  python%{python3_pkgversion}-discovery >= 1.9.2
+Requires:  python%{python3_pkgversion}-distlib >= 0.4.3
 Requires:  python%{python3_pkgversion}-distlib < 1
 Requires:  python%{python3_pkgversion}-filelock >= 3.24.2
 Requires:  python%{python3_pkgversion}-filelock < 5
-Requires:  python%{python3_pkgversion}-packaging >= 23.1
-Requires:  python%{python3_pkgversion}-platformdirs >= 3.9.1
+Requires:  python%{python3_pkgversion}-packaging >= 26.3
+Requires:  python%{python3_pkgversion}-platformdirs >= 4.4
 Requires:  python%{python3_pkgversion}-platformdirs < 5
 
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
@@ -59,6 +59,9 @@ set -ex
 %{_bindir}/%{pypi_name}
 
 %changelog
+* Wed Dec 30 04:18:32 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 21.19.0-1
+- Update to 21.19.0
+
 * Wed Oct 14 04:28:52 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 21.14.5-1
 - Update to 21.14.5
 
