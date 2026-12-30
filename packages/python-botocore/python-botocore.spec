@@ -5,7 +5,7 @@
 %global pypi_name botocore
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        1.45.8
+Version:        1.45.10
 Release:        1%{?dist}
 Summary:        Low-level, data-driven core of boto 3
 
@@ -61,6 +61,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 30 04:18:55 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.45.10-1
+- Update to 1.45.10
+
 * Mon Dec 28 14:12:52 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 1.45.8-1
 - Update to 1.45.8
 
