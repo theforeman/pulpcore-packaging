@@ -5,8 +5,8 @@
 %global pypi_name requests
 
 Name:           python%{python3_pkgversion}-%{pypi_name}
-Version:        2.33.1
-Release:        3%{?dist}
+Version:        2.34.2
+Release:        1%{?dist}
 Summary:        Python HTTP for Humans
 
 License:        Apache 2.0
@@ -15,20 +15,20 @@ Source0:        https://files.pythonhosted.org/packages/source/r/%{pypi_name}/%{
 BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires:  python%{python3_pkgversion}-packaging
 BuildRequires:  python%{python3_pkgversion}-pip
 BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-wheel
 BuildRequires:  pyproject-rpm-macros
 
 
-Requires:       python%{python3_pkgversion}-certifi >= 2017.4.17
-Requires:       python%{python3_pkgversion}-charset-normalizer < 4
+Requires:       python%{python3_pkgversion}-certifi >= 2023.5.7
 Requires:       python%{python3_pkgversion}-charset-normalizer >= 2
-Requires:       python%{python3_pkgversion}-idna < 4
+Requires:       python%{python3_pkgversion}-charset-normalizer < 4
 Requires:       python%{python3_pkgversion}-idna >= 2.5
-Requires:       python%{python3_pkgversion}-pyOpenSSL >= 0.14
+Requires:       python%{python3_pkgversion}-idna < 4
+Requires:       python%{python3_pkgversion}-urllib3 >= 1.26
 Requires:       python%{python3_pkgversion}-urllib3 < 3
-Requires:       python%{python3_pkgversion}-urllib3 >= 1.21.1
 
 %if 0%{?rhel} >= 10
 Obsoletes: python3-%{pypi_name} < %{version}-%{release}
@@ -46,6 +46,9 @@ set -ex
 %autosetup -n %{pypi_name}-%{version}
 rm -rf %{pypi_name}.egg-info
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
 set -ex
 %pyproject_wheel
@@ -61,6 +64,9 @@ set -ex
 
 
 %changelog
+* Wed Dec 30 04:18:42 UTC 2026 Foreman Packaging Automation <packaging@theforeman.org> - 2.34.2-1
+- Update to 2.34.2
+
 * Mon Aug 24 2026 Odilon Sousa <osousa@redhat.com> - 2.33.1-3
 - Add Obsoletes/Provides for python3-requests on RHEL 10
 - Prevent file conflicts with the BaseOS-provided package
